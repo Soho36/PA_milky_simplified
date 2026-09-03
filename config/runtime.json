@@ -1,9 +1,8 @@
 {
   "schema_version": "pa_milky_simplified.runtime.v1",
-  "brick": 1,
-  "brick_name": "ideal_world_pa_book",
-  "description": "Ideal-world PA book. Strategy trading rules and the Legacy 25K trailing drawdown only. No evaluation phase, no payouts, no slippage, no contract caps.",
-
+  "brick": 2,
+  "brick_name": "monthly_100_withdrawals",
+  "description": "Brick 2. Brick 1 plus a fixed $100 per account per month taken out. First prop-firm rule of the study: the safety-net gate at $26,600. No request count, no consistency rule, no profit split, no delay.",
   "data": {
     "sweeps_root": "1_sweeps",
     "strategy": "RR",
@@ -11,7 +10,6 @@
     "expected_windows": 23,
     "expected_trades": 12658
   },
-
   "execution": {
     "contracts_per_copy": 1,
     "commission_usd_per_mnq_round_turn": 1.05,
@@ -20,7 +18,6 @@
     "path_order": "mae_first",
     "commission_applies_to_excursions": false
   },
-
   "account": {
     "product": "PropFirm Legacy 25K PA",
     "starting_balance_usd": 25000.0,
@@ -29,21 +26,27 @@
     "threshold_touch_fails": true,
     "purchase_fee_usd": 200.0
   },
-
   "book": {
     "cadence": "one_new_pa_per_calendar_month",
     "activation_moment": "first_instant_of_calendar_month",
     "max_accounts": null,
     "replace_on_death": false
   },
-
   "not_modelled": [
-    "payout eligibility, caps, splits and consistency",
+    "payout request counts, caps and the 90/10 profit split",
+    "payout consistency rules, denials and processing delays",
     "slippage and partial fills",
     "contract caps and scaling plans",
     "daily loss limits",
     "the Evaluation phase and its fees",
     "pending-order and broker fill lifecycle",
     "aggregation of floating P&L across concurrently open positions"
-  ]
+  ],
+  "withdrawals": {
+    "policy": "fixed_monthly",
+    "amount_usd": 100.0,
+    "eligibility_balance_usd": 26600.0,
+    "safety_net_balance_usd": 26500.0,
+    "shortfall": "accrue_backlog"
+  }
 }
