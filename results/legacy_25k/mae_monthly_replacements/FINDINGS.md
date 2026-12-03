@@ -1,5 +1,7 @@
 # Legacy 25K account starts under the PropFirm open-loss rule
 
+**Note added December 4, 2026.** These replays let one account hold every overlapping signal at once, but the real accounts are netting accounts that hold one trade at a time. In the random-start replays, stacked positions set off 81–86% of the rule's actions, so these results probably overstate its effect. These purchase cases have not been replayed with one trade per account. See [the netting random-start study](../mae_random_starts_netting/FINDINGS.md).
+
 With $1,000 initially, $200 added each month and daily minimum withdrawals, monthly purchases plus death replacements earned $466,200 in the original replay. Skipping entries that exceeded the open-risk allowance raised ongoing net cash to $498,500. Tightening their stops raised it to $500,550. All three finished with 20 live accounts.
 
 ## Same funding and withdrawals

@@ -1,6 +1,7 @@
 {
-  "study": "Legacy 25K random starts, free immediate replacement, no withdrawals, 30% open-loss rule on and off",
+  "study": "Legacy 25K random starts, free immediate replacement, no withdrawals, 30% open-loss rule on and off, stacked execution",
   "settings": {
+    "execution": "stacked",
     "slots": 20,
     "draws": 10000,
     "seed": 20261203,
@@ -22,10 +23,22 @@
       "first_alive_at_end": 692,
       "mean_deaths_per_slot": 2.2502,
       "mean_final_equity_per_slot_usd": 21805.69,
+      "copies_settled": 4790265,
       "copies_skipped": 0,
       "copies_tightened": 0,
       "tightened_stops_hit": 0,
-      "settled_copies": 4790265
+      "copies_ignored_while_in_a_trade": 0,
+      "rule_actions": 0,
+      "rule_actions_with_other_positions_open": 0,
+      "rule_actions_on_450_tier": 0,
+      "rule_action_stop_usd_quartiles": null,
+      "tightened_stop_usd_quartiles": null,
+      "tightened_share_of_stop_kept_quartiles": null,
+      "tightened_winners_stopped": 0,
+      "tightened_winners_pnl_change_usd": 0,
+      "tightened_losers_stopped": 0,
+      "tightened_losers_pnl_change_usd": 0,
+      "tightened_untouched": 0
     },
     "skip": {
       "start_days": 2386,
@@ -34,10 +47,26 @@
       "first_alive_at_end": 700,
       "mean_deaths_per_slot": 2.0562,
       "mean_final_equity_per_slot_usd": 21493.48,
+      "copies_settled": 4961561,
       "copies_skipped": 5015,
       "copies_tightened": 0,
       "tightened_stops_hit": 0,
-      "settled_copies": 4961561,
+      "copies_ignored_while_in_a_trade": 0,
+      "rule_actions": 5015,
+      "rule_actions_with_other_positions_open": 4056,
+      "rule_actions_on_450_tier": 4157,
+      "rule_action_stop_usd_quartiles": [
+        134.0,
+        195.0,
+        288.0
+      ],
+      "tightened_stop_usd_quartiles": null,
+      "tightened_share_of_stop_kept_quartiles": null,
+      "tightened_winners_stopped": 0,
+      "tightened_winners_pnl_change_usd": 0,
+      "tightened_losers_stopped": 0,
+      "tightened_losers_pnl_change_usd": 0,
+      "tightened_untouched": 0,
       "first_life_saved_by_rule": 66,
       "first_life_lost_to_rule": 58
     },
@@ -48,12 +77,192 @@
       "first_alive_at_end": 710,
       "mean_deaths_per_slot": 2.0943,
       "mean_final_equity_per_slot_usd": 21658.63,
+      "copies_settled": 4950074,
       "copies_skipped": 1441,
       "copies_tightened": 3685,
       "tightened_stops_hit": 1717,
-      "settled_copies": 4950074,
+      "copies_ignored_while_in_a_trade": 0,
+      "rule_actions": 5126,
+      "rule_actions_with_other_positions_open": 4421,
+      "rule_actions_on_450_tier": 4312,
+      "rule_action_stop_usd_quartiles": [
+        123.0,
+        184.0,
+        259.0
+      ],
+      "tightened_stop_usd_quartiles": [
+        66.5,
+        137.5,
+        213.0
+      ],
+      "tightened_share_of_stop_kept_quartiles": [
+        0.476,
+        0.7335,
+        0.8417
+      ],
+      "tightened_winners_stopped": 540,
+      "tightened_winners_pnl_change_usd": -140264.0,
+      "tightened_losers_stopped": 1177,
+      "tightened_losers_pnl_change_usd": 86104.0,
+      "tightened_untouched": 1951,
       "first_life_saved_by_rule": 29,
       "first_life_lost_to_rule": 11
+    }
+  },
+  "deaths_by_quarter": {
+    "control": {
+      "all_slots": {
+        "2020 Q1": 226,
+        "2020 Q4": 165,
+        "2021 Q1": 412,
+        "2021 Q2": 700,
+        "2021 Q3": 19,
+        "2021 Q4": 87,
+        "2022 Q1": 24,
+        "2022 Q2": 540,
+        "2022 Q3": 3,
+        "2022 Q4": 81,
+        "2023 Q1": 134,
+        "2023 Q2": 43,
+        "2023 Q3": 44,
+        "2023 Q4": 263,
+        "2024 Q2": 45,
+        "2024 Q3": 118,
+        "2025 Q1": 139,
+        "2025 Q2": 276,
+        "2025 Q3": 137,
+        "2025 Q4": 163,
+        "2026 Q1": 1393,
+        "2026 Q2": 302,
+        "2026 Q3": 55
+      },
+      "first_accounts": {
+        "2020 Q1": 79,
+        "2020 Q4": 165,
+        "2021 Q1": 133,
+        "2021 Q2": 88,
+        "2021 Q3": 19,
+        "2021 Q4": 59,
+        "2022 Q1": 24,
+        "2022 Q2": 128,
+        "2022 Q3": 3,
+        "2022 Q4": 81,
+        "2023 Q1": 53,
+        "2023 Q2": 43,
+        "2023 Q3": 44,
+        "2023 Q4": 127,
+        "2024 Q2": 45,
+        "2024 Q3": 67,
+        "2025 Q1": 67,
+        "2025 Q2": 121,
+        "2025 Q3": 68,
+        "2025 Q4": 64,
+        "2026 Q1": 155,
+        "2026 Q2": 57,
+        "2026 Q3": 4
+      }
+    },
+    "skip": {
+      "all_slots": {
+        "2020 Q1": 71,
+        "2020 Q4": 134,
+        "2021 Q1": 396,
+        "2021 Q2": 532,
+        "2021 Q3": 28,
+        "2021 Q4": 85,
+        "2022 Q1": 112,
+        "2022 Q2": 505,
+        "2022 Q3": 4,
+        "2022 Q4": 40,
+        "2023 Q1": 100,
+        "2023 Q2": 46,
+        "2023 Q3": 35,
+        "2023 Q4": 271,
+        "2024 Q2": 45,
+        "2024 Q3": 51,
+        "2025 Q1": 137,
+        "2025 Q2": 284,
+        "2025 Q3": 137,
+        "2025 Q4": 136,
+        "2026 Q1": 1453,
+        "2026 Q2": 245,
+        "2026 Q3": 59
+      },
+      "first_accounts": {
+        "2020 Q1": 71,
+        "2020 Q4": 134,
+        "2021 Q1": 149,
+        "2021 Q2": 89,
+        "2021 Q3": 28,
+        "2021 Q4": 59,
+        "2022 Q1": 49,
+        "2022 Q2": 131,
+        "2022 Q3": 4,
+        "2022 Q4": 40,
+        "2023 Q1": 60,
+        "2023 Q2": 46,
+        "2023 Q3": 35,
+        "2023 Q4": 136,
+        "2024 Q2": 45,
+        "2024 Q3": 51,
+        "2025 Q1": 63,
+        "2025 Q2": 140,
+        "2025 Q3": 68,
+        "2025 Q4": 59,
+        "2026 Q1": 161,
+        "2026 Q2": 60,
+        "2026 Q3": 8
+      }
+    },
+    "tighten": {
+      "all_slots": {
+        "2020 Q1": 72,
+        "2020 Q4": 134,
+        "2021 Q1": 514,
+        "2021 Q2": 457,
+        "2021 Q3": 19,
+        "2021 Q4": 85,
+        "2022 Q1": 24,
+        "2022 Q2": 537,
+        "2022 Q4": 77,
+        "2023 Q1": 129,
+        "2023 Q2": 43,
+        "2023 Q3": 37,
+        "2023 Q4": 271,
+        "2024 Q2": 45,
+        "2024 Q3": 82,
+        "2025 Q1": 138,
+        "2025 Q2": 283,
+        "2025 Q3": 137,
+        "2025 Q4": 152,
+        "2026 Q1": 1503,
+        "2026 Q2": 203,
+        "2026 Q3": 55
+      },
+      "first_accounts": {
+        "2020 Q1": 72,
+        "2020 Q4": 134,
+        "2021 Q1": 163,
+        "2021 Q2": 89,
+        "2021 Q3": 19,
+        "2021 Q4": 59,
+        "2022 Q1": 24,
+        "2022 Q2": 132,
+        "2022 Q4": 77,
+        "2023 Q1": 52,
+        "2023 Q2": 43,
+        "2023 Q3": 37,
+        "2023 Q4": 134,
+        "2024 Q2": 45,
+        "2024 Q3": 53,
+        "2025 Q1": 67,
+        "2025 Q2": 128,
+        "2025 Q3": 68,
+        "2025 Q4": 65,
+        "2026 Q1": 154,
+        "2026 Q2": 57,
+        "2026 Q3": 4
+      }
     }
   },
   "equity_difference_by_start_month": {
@@ -223,6 +432,7 @@
   "checks": [
     {
       "mode": "control",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-07-02",
         "2020-12-16",
@@ -252,6 +462,7 @@
     },
     {
       "mode": "skip",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-07-02",
         "2020-12-16",
@@ -281,6 +492,7 @@
     },
     {
       "mode": "tighten",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-07-02",
         "2020-12-16",
@@ -310,6 +522,7 @@
     },
     {
       "mode": "control",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-01-08",
         "2020-05-24",
@@ -339,6 +552,7 @@
     },
     {
       "mode": "skip",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-01-08",
         "2020-05-24",
@@ -368,6 +582,7 @@
     },
     {
       "mode": "tighten",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-01-08",
         "2020-05-24",
@@ -397,6 +612,7 @@
     },
     {
       "mode": "control",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-03-29",
         "2020-06-18",
@@ -426,6 +642,7 @@
     },
     {
       "mode": "skip",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-03-29",
         "2020-06-18",
@@ -455,6 +672,7 @@
     },
     {
       "mode": "tighten",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-03-29",
         "2020-06-18",
@@ -484,6 +702,7 @@
     },
     {
       "mode": "control",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-01-15",
         "2020-06-08",
@@ -513,6 +732,7 @@
     },
     {
       "mode": "skip",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-01-15",
         "2020-06-08",
@@ -542,6 +762,7 @@
     },
     {
       "mode": "tighten",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-01-15",
         "2020-06-08",
@@ -571,6 +792,7 @@
     },
     {
       "mode": "control",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-03-26",
         "2021-03-01",
@@ -600,6 +822,7 @@
     },
     {
       "mode": "skip",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-03-26",
         "2021-03-01",
@@ -629,6 +852,7 @@
     },
     {
       "mode": "tighten",
+      "replayed_by": "rule_book",
       "starts": [
         "2020-03-26",
         "2021-03-01",
@@ -1054,5 +1278,5 @@
     "count": 26,
     "bytes": 220103
   },
-  "git_revision": "0cbd3848c297793f06d762463446041d8ff28165"
+  "git_revision": "3558e49d53b7fbfc19b612efe1980a33f54750e2"
 }

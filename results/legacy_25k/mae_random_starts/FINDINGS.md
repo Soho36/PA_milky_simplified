@@ -1,4 +1,6 @@
-# Random Legacy 25K starts under the PropFirm open-loss rule
+# Random Legacy 25K starts under the PropFirm open-loss rule, stacked trades
+
+**Superseded for real accounts on December 4, 2026.** These replays let one account hold every overlapping signal at once, but the real accounts are netting accounts that hold one trade at a time. With one trade per account, the rule acts far less often and costs about 0.3% of final profit with either method. See [the netting version](../mae_random_starts_netting/FINDINGS.md).
 
 Twenty accounts opened on random days between January 1, 2020 and July 13, 2026, then traded the RR 1.00 tape until it ended. Nothing was withdrawn. Each dead account was replaced free of charge at the next midnight. Without the 30% open-loss rule, a book averaged 44.9 deaths and finished with $435,390 of profit across its 20 accounts. Skipping entries that did not fit the rule cut deaths to 41.1 and lowered final profit to $429,143. Tightening stops cut deaths to 41.9 and lowered final profit to $432,459.
 
@@ -17,7 +19,7 @@ Replacements equal deaths. No slot ever ended dead, so every book finished with 
 
 ## Where the difference comes from
 
-The rule only constrains young accounts. The allowance is $450 below $1,600 of profit, 30% of profit up to $3,200 and 50% after that. Without withdrawals, surviving accounts soon outgrow it. Across every possible start day, skipping removed 0.10% of trade copies. Tightening changed 0.10%: it tightened 3,685 stops, skipped 1,441 entries with less than a tick of room and saw 1,717 of the tightened stops hit.
+The rule only constrains young accounts. The allowance is $450 below $1,600 of profit, 30% of profit up to $3,200 and 50% after that. Without withdrawals, surviving accounts soon outgrow it. Across every possible start day, skipping removed 0.10% of trade copies. Tightening changed 0.10%: it tightened 3,685 stops, skipped 1,441 entries with less than a tick of room and saw 1,717 of the tightened stops hit. Other positions on the same account had already used part of the allowance in 81% of the copies skipping removed and 86% of those tightening acted on. The median stop involved was under $200.
 
 Across all 2,386 possible start days, the first account died almost equally often: 1,694 times without the rule, 1,686 with skipping and 1,676 with tightening. Skipping saved 66 first accounts and lost 58. Tightening saved 29 and lost 11. The rule changes which accounts die more than how many.
 
@@ -57,8 +59,8 @@ Whether the rule pays depends on what a death costs. With no withdrawals and fre
 Five random books were replayed directly in each version, replacing deaths as they happened. All 15 matched the linked totals exactly, down to deaths, replacements, live accounts and final profit to the cent.
 
 - This is one history. The death effect comes from a few volatile quarters that all 10,000 books share, so the shares of books are not independent trials. A different run of crashes could reverse the death result. The profit cost is steadier.
-- Tightening assumes the worst move came before the best one and keeps the reservation until the recorded exit. Real stop timing would favour it slightly.
+- Whether a tightened stop was hit is exact, because each trade's worst move is measured from entry to exit. A stopped trade is given no favourable move before the stop, and its allowance stays reserved until the recorded exit. This line was corrected on December 4, 2026; it previously called the hit test an ordering assumption.
 - Floating gains on other positions are not netted, and gaps are not modelled.
 - Profit without withdrawals is not cash. Payout caps would limit how much of it could be taken.
 
-[Random-book summary](random_books.csv) · [Every start day](start_days.csv) · [By start year](start_years.csv) · [Settings, checks and input hashes](study.json) · [Study runner](../../../scripts/study_25k_mae_random_starts.py)
+[Random-book summary](random_books.csv) · [Every start day](start_days.csv) · [By start year](start_years.csv) · [Settings, checks and input hashes](study.json) · [Study runner](../../../scripts/study_25k_mae_random_starts.py), run with `--execution stacked`
