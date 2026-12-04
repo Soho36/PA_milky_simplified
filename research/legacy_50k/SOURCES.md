@@ -10,7 +10,7 @@ These local files do not establish when their web text was originally retrieved.
 
 ## Published Legacy parameters
 
-[PropFirm Legacy payout parameters](https://propfirm.com/help-center/legacy-payouts/legacy-pa-payout-parameters/)
+PropFirm Legacy payout parameters (firm help-center page)
 specifies a $52,600 request gate, a $2,600 safety-net profit level for payouts
 1-3 with $500 encroachment, a $500 minimum and $2,000 maximum for payouts 1-5.
 Eligibility remains eight trading days including five $50-profit days.
@@ -23,7 +23,7 @@ $26,600 for the 25K controls). The page also juxtaposes cumulative profit-split
 wording with payout-count eligibility wording. Both products retain the
 cumulative interpretation: first $25,000 paid at 100%, then 90%.
 
-[PropFirm Legacy trailing drawdown](https://propfirm.com/help-center/legacy-products/legacy-trailing-drawdown-rule/)
+PropFirm Legacy trailing drawdown (firm help-center page)
 confirms $2,500 drawdown on 50K and a floor frozen at starting balance plus $100
 once the peak reaches $52,600. The liquidation floor is $50,100, not $52,600.
 
