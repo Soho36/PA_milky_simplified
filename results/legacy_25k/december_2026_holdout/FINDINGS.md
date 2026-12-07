@@ -20,6 +20,22 @@ With an additional $1 per contract round turn, the gate produced $567 more net c
 
 For the January 2020 start at base costs, both books received five $500 payouts and filled 746 of 748 eligible signals. The gate took two MNQ on 519 fills. The control replaced one seat and received $2,300 net. The gate replaced two and received $2,100 net. The July opening and December ending headrooms for each surviving seat are in the [paired results](comparison.csv). Positive cash receipts can draw on profit accumulated before July. Retained equity here is the sum of open accounts' realized profit balances, valued at face value without assuming payout eligibility.
 
+## The $450 stop limit, strategy only
+
+The trades below are the raw strategy at one MNQ, with no accounts. "Every signal" takes all of them. The $450 limit skips a trade when its one-MNQ stop would risk more than $450. Net figures subtract $1.05 per trade, and drawdown is measured on closed trades, net.
+
+| July 14 through December 4, 2026 | Every signal | $450 limit |
+|---|---:|---:|
+| Trades | 761 | 748 |
+| P&L before commissions | −$6,510.50 | −$5,145.00 |
+| Net P&L | −$7,309.55 | −$5,930.40 |
+| Win rate | 37.7% | 37.7% |
+| Maximum drawdown, net | −$10,000.70 | −$8,081.55 |
+
+The limit skipped 13 holdout signals, 12 of them between October 15 and December 1. Together they lost $1,365.50 before commissions. The largest losses were full stops of $1,189.50 on November 5 and $815 on November 10. From January 2020 through July 13, 2026, the limit skipped 31 signals, which earned $181.50 before commissions and $148.95 net. In the July 14 to December 4 span of earlier years, it skipped two signals in 2022 (−$1,040.50), two in 2025 (−$11.50) and none in the other years.
+
+The limit reduced the holdout loss but does not explain it. The trades it kept lost $5,145, and the win rate is the same with or without the limit. The holdout's net drawdown is deeper than any from January 2020 through July 13, 2026, both with the limit (−$8,081.55 against −$7,297.00) and without it (−$10,000.70 against −$7,432.05). Every span and rule is in the [strategy table](strategy_limit.csv).
+
 ## Data and verification
 
 - The raw November 13 overlap matched on all 1,854 contract-minute rows. The existing November artifact matched its sealed SHA-256. The recent rebuild matched 13,800 overlapping November bars before appending 20,235 bars through December 4 at 23:59 on the research clock. The resulting CSV contains 5,576,240 bars, SHA-256 `e133444676c133404eaa0b537130f0af4df4112d9f179f4b3f29cb981b7af203`.

@@ -105,6 +105,37 @@ def replay(tape, year, arm, extra):
                 opening_headrooms=json.dumps(opening["headrooms"]), ending_headrooms=json.dumps(ending["headrooms"]))
 
 
+def write_strategy_limit(tape):
+    """The raw strategy at one MNQ, every signal versus the $450 stop limit, with no accounts."""
+    fee = sizing.BASE.commission_per_copy_usd
+    spans = [(f"{y} Jul 14-Dec 4", datetime(y,7,14), datetime(y,12,5)) for y in range(2020, 2027)]
+    spans.append(("2020-01-01 to 2026-07-13", datetime(2020,1,1), CUT))
+    rows = []
+    for label, lo, hi in spans:
+        span = sorted((t for t in tape if lo <= t.entry_at < hi), key=lambda t: t.exit_at)
+        for rule, trades in (("every_signal", span), ("limit_450", [t for t in span if 2*t.candle_range <= 450]),
+                             ("skipped_by_limit", [t for t in span if 2*t.candle_range > 450])):
+            equity = peak = drawdown = 0.0
+            for t in trades:
+                equity += t.gross_pnl_usd - fee
+                peak = max(peak, equity)
+                drawdown = min(drawdown, equity - peak)
+            gross = sum(t.gross_pnl_usd for t in trades)
+            rows.append(dict(span=label, rule=rule, trades=len(trades), pnl_before_commission_usd=round(gross, 2),
+                             pnl_net_usd=round(gross - fee*len(trades), 2),
+                             win_rate_pct=round(100*sum(t.gross_pnl_usd > 0 for t in trades)/len(trades), 1) if trades else None,
+                             max_drawdown_net_usd=round(drawdown, 2)))
+            print(*rows[-1].values())
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT/"strategy_limit.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
+    skipped = sorted((t for t in tape if t.entry_at >= CUT and 2*t.candle_range > 450), key=lambda t: t.entry_at)
+    for t in skipped:
+        print("holdout skipped", t.entry_at, t.window_id, "stop", 2*t.candle_range, "P&L", t.gross_pnl_usd)
+
+
 def main():
     sizing.initialize()
     tape = load_trades(RUN / "tape")
@@ -133,11 +164,8 @@ def main():
     compare_price_files()
     print("holdout",len(post), min(t.entry_at for t in post), max(t.exit_at for t in post),
           "eligible",sum(2*t.candle_range<=450 for t in post))
-    for y in range(2020, 2027):  # the tape before commissions at one MNQ, same calendar span
-        span = [t for t in tape if datetime(y,7,14) <= t.entry_at < datetime(y,12,5) and 2*t.candle_range <= 450]
-        print("Jul 14-Dec 4", y, "trades", len(span), "one-MNQ P&L before commissions",
-              round(sum(t.gross_pnl_usd for t in span), 2))
-    rows = [replay(tape,y,a,f) for y in sizing.STARTS for f in (0,1) for a in (sizing.LIVE,"gate_3000")]
+    write_strategy_limit(tape)
+    rows =[replay(tape,y,a,f) for y in sizing.STARTS for f in (0,1) for a in (sizing.LIVE,"gate_3000")]
     OUT.mkdir(parents=True,exist_ok=True)
     with (OUT/"comparison.csv").open("w",encoding="utf-8",newline="") as handle:
         writer=csv.DictWriter(handle,fieldnames=rows[0])
