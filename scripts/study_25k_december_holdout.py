@@ -6,6 +6,7 @@ from dataclasses import replace
 from datetime import datetime
 from functools import partial
 from pathlib import Path
+from statistics import median
 
 import study_25k_headroom_gated_sizing as sizing
 from pa_milky.loader import load_trades
@@ -14,6 +15,37 @@ ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "outputs/holdout_20261205"
 OUT = ROOT / "results/legacy_25k/december_2026_holdout"
 CUT = datetime(2026, 7, 14)
+SWITCH = datetime(2026, 3, 6)  # first minute where the old tape's price file leaves the exchange data
+DATA = Path("F:/DATABENTO/MNQ_16_YEARS")
+OLD_BARS = DATA / "MT5_databento-ohlcv-1m.csv"  # behind the original RR exports
+NEW_BARS = DATA / "NQ_extended_20261205/MT5_NQ_continuous_2010-2026_ohlcv-1m.csv"
+
+
+def bars_2026(path):
+    """1-minute bars from January 1 to the cut, keyed by MT5 date and time."""
+    out = {}
+    with path.open("rb") as f:
+        f.seek(-30_000_000, 2)
+        f.readline()
+        for line in f:
+            if b"2026.01.01" <= line[:10] < CUT.strftime("%Y.%m.%d").encode():
+                p = line.split()
+                out[p[0] + b" " + p[1]] = (tuple(map(float, p[2:6])), int(p[7]))
+    return out
+
+
+def compare_price_files():
+    old, new = bars_2026(OLD_BARS), bars_2026(NEW_BARS)
+    common = sorted(old.keys() & new.keys())
+    differ = [k for k in common if old[k][0] != new[k][0]]
+    print("2026 bars old", len(old), "new", len(new), "common", len(common), "first OHLC difference", differ[0])
+    for lo, hi in ((b"2026.01", b"2026.03.06"), (b"2026.03.06", b"2026.07.14")):
+        keys = [k for k in common if lo <= k[:10] < hi]
+        print(lo.decode(), "to", hi.decode(), "bars", len(keys), "identical OHLC",
+              sum(old[k][0] == new[k][0] for k in keys), "median volume ratio old/new",
+              round(median(old[k][1] / new[k][1] for k in keys), 2),
+              "mean bar-range difference", round(sum((old[k][0][1]-old[k][0][2]) - (new[k][0][1]-new[k][0][2])
+                                                     for k in keys) / len(keys), 3))
 
 
 def snapshot(accounts):
@@ -82,14 +114,23 @@ def main():
     post = [t for t in tape if t.entry_at >= CUT]
     assert len({t.window_id for t in post}) == 23
 
-    def signatures(trades, since):
+    def signatures(trades, since, until):
         return Counter((t.window_id,t.entry_at,t.exit_at,t.mae_usd,t.mfe_usd,t.gross_pnl_usd,t.candle_range)
-                       for t in trades if t.entry_at >= since)
+                       for t in trades if since <= t.entry_at < until)
 
-    for since in (datetime(2020,1,1),datetime(2026,6,1)):
-        old, new = signatures(sizing.TAPE, since), signatures(pre, since)
-        print("overlap from", since.date(), "old", old.total(), "new", new.total(),
+    for since, until in ((datetime(2020,1,1), CUT), (datetime(2026,1,1), SWITCH), (SWITCH, CUT)):
+        old, new = signatures(sizing.TAPE, since, until), signatures(pre, since, until)
+        print("overlap", since.date(), "to", until.date(), "old", old.total(), "new", new.total(),
               "exact trade matches", (old & new).total())
+    old_months = Counter(s[1].month for s in (signatures(sizing.TAPE, datetime(2020,1,1), datetime(2026,1,1))
+                                                     - signatures(pre, datetime(2020,1,1), datetime(2026,1,1))).elements())
+    print("pre-2026 unmatched old trades by calendar month", dict(sorted(old_months.items())))
+    for since in (datetime(2020,1,1), SWITCH):
+        print("one-MNQ P&L before commissions", since.date(), "to", CUT.date(),
+              *[(name, round(sum(t.gross_pnl_usd for t in trades
+                                 if since <= t.entry_at and t.exit_at < CUT and 2*t.candle_range <= 450), 2))
+                for name, trades in (("old", sizing.TAPE), ("new", pre))])
+    compare_price_files()
     print("holdout",len(post), min(t.entry_at for t in post), max(t.exit_at for t in post),
           "eligible",sum(2*t.candle_range<=450 for t in post))
     for y in range(2020, 2027):  # the tape before commissions at one MNQ, same calendar span
