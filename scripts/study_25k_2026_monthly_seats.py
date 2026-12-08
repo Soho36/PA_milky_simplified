@@ -65,9 +65,9 @@ def free_router(trades, policy, *, demand=None, provision=None):
     return TradeRouter(trades, policy)
 
 
-def run(tape, year, routing, payout, replacement="scheduled_only", seat_cap=12):
+def run(tape, year, routing, payout, replacement="scheduled_only", seat_cap=12, limit_usd=LIMIT_USD):
     trades = [t for t in tape if datetime(year, 1, 1) <= t.entry_at and t.exit_at < datetime(year, 12, 5)
-              and 2 * t.candle_range <= LIMIT_USD]
+              and 2 * t.candle_range <= limit_usd]
     cfg = replace(sizing.BASE, expected_trades=len(trades), max_accounts=12, policy=PAYOUTS[payout])
     months, peak = [], {"alive": 0}
 
@@ -91,7 +91,8 @@ def run(tape, year, routing, payout, replacement="scheduled_only", seat_cap=12):
     assert received == round(sum(a.received_usd for a in book.accounts), 2)
     assert not book.terminal_payouts and sum(e["count"] for e in plan.purchase_events) == len(book.accounts)
     assert measure(book, plan.peak_live)["economics"]["residual_usd"] == 0
-    assert replacement != "scheduled_only" or len(book.accounts) == 12
+    # One seat per 1st up to the last exit (a tighter stop cap can end the tape before December 1).
+    assert replacement != "scheduled_only" or len(book.accounts) == min(12, book.tape_last_exit.month)
     paid_seats = len(book.accounts) * cfg.purchase_fee_usd
     equity = round(sum(a.equity_profit_usd for a in alive), 2)
     by_seat = Counter(a for fill in book.routing_fills for a in fill["accounts"])
