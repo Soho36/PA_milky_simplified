@@ -2,6 +2,8 @@
 
 Suppose a fresh 25K seat had been added on the 1st of every month in 2026, with every RTL signal copied to all seats. That book would have ended December 4 with 2 of its 12 seats alive and never more than 4 at once. Routing each signal to one seat would have ended with 9 alive. Copying would still have made more money: net cash plus retained profit of $1,062.70, against −$2,574.05 for routing. Eight of routing's nine survivors had less than $1,050 of headroom left.
 
+The two plans do not use their seats equally. Routing places one trade per signal, and the 2026 tape never had more than four positions open at once, so most routed seats sat idle. Holding just two routed seats, each replaced the night after it died, gives $1,492.15 in 2026 with 11 seats bought. From 2020 through 2026 that lean book is positive in every year and earns about three times as much as routing across 12 seats. Copying still earns more at $200 a seat. It needs three to six times as many seats, so its lead over 2020–2026 lasts only while a seat costs less than about $760 to $1,140 (see the last section).
+
 ## The plan
 
 - **Strategy:** the RR 1.00 (RTL) tape on the rebuilt symbol, at one MNQ. Signals whose one-MNQ stop would risk more than $450 are skipped.
@@ -72,6 +74,40 @@ The result depends on the seat price. In 2026, replacing all deaths makes money 
 | 2026 | 12, $1,062.70 | 61, $16,283.75 | $511 | 15, −$4,203.80 |
 
 "Replacing stops paying above" is the seat price at which the replacements' extra profit no longer covers their extra cost. In 2021 replacing loses even at $200, and in 2023 it loses at any price. Routing barely uses replacements, because its seats rarely die. In 2026 its three replacements made it worse: −$4,203.80 against −$2,574.05 without them.
+
+## Routing with only the seats it can use
+
+Routing gives each signal to one seat. In 2026 the tape never had more than four positions open at once, and 1,331 of its 1,804 signals arrived with no other position open. In the 12-seat routed book, one seat (bought April 1) took 988 of the 1,553 routed trades. Seats 5 to 12 took 3 to 73 trades each, so most of the $200 seats it bought were idle. In this variant routing holds at most one to four live seats. It adds them one per month like the main plan until the cap is reached, then only replaces seats that die. Replacements come either at the next midnight or on the next 1st ("monthly top-up"). The other copy-to-all and 12-seat rows are unchanged.
+
+| 2026 | Seats bought | Seats lost | Seat-trades | Cash plus retained profit |
+|---|---:|---:|---:|---:|
+| Copy to all, 12 scheduled seats | 12 | 10 | 2,442 | $1,062.70 |
+| Copy to all, monthly top-up | 35 | 23 | 6,734 | $4,991.20 |
+| Copy to all, replace next midnight | 61 | 49 | 8,155 | $16,283.75 |
+| Routed, 12 scheduled seats | 12 | 3 | 1,553 | −$2,574.05 |
+| Routed, 1 seat, replace next midnight | 7 | 6 | 1,352 | $3,745.20 |
+| Routed, 2 seats, replace next midnight | 11 | 9 | 1,679 | $1,492.15 |
+| Routed, 3 seats, replace next midnight | 11 | 8 | 1,741 | $1,860.95 |
+| Routed, 4 seats, replace next midnight | 11 | 7 | 1,747 | $12.75 |
+| Routed, 2 seats, monthly top-up | 9 | 7 | 1,524 | $2,627.40 |
+
+Totals from 2020 through 2026, each year started fresh on January 1:
+
+| 2020–2026 | Seats bought | Seats lost | Seat-trades | Cash plus retained profit | Positive years | Worst year |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy to all, 12 scheduled seats | 84 | 47 | 28,572 | $63,294.45 | 7 | $959.30 |
+| Copy to all, monthly top-up | 161 | 78 | 51,938 | $134,769.75 | 6 | −$126.55 |
+| Copy to all, replace next midnight | 180 | 101 | 57,055 | $173,247.45 | 6 | −$655.55 |
+| Routed, 12 scheduled seats | 84 | 8 | 11,854 | $11,194.40 | 5 | −$2,998.50 |
+| Routed, 1 seat, replace next midnight | 19 | 13 | 9,366 | $29,411.05 | 6 | −$800.00 |
+| Routed, 2 seats, replace next midnight | 31 | 17 | 11,861 | $33,559.45 | 7 | $130.65 |
+| Routed, 3 seats, replace next midnight | 38 | 17 | 12,241 | $32,596.90 | 7 | $177.25 |
+| Routed, 4 seats, replace next midnight | 42 | 14 | 12,274 | $29,022.40 | 7 | $12.75 |
+| Routed, 2 seats, monthly top-up | 30 | 16 | 11,285 | $30,462.45 | 7 | $278.25 |
+
+Routing did badly mainly because it paid for seats it could not use. Two or three routed seats take as many trades as the 12-seat book: 11,861 and 12,241 seat-trades, against 11,854. They buy a third to a half as many seats, triple the result and stay positive in every year. Caps of two and three did best, but that was chosen after seeing the results.
+
+Copying earns more because it takes two to five times as many trades, and it pays for them with many more dead seats. Against two routed seats replaced the next midnight, copying's 2020–2026 lead holds while a seat costs less than about $760 (12 scheduled seats), $980 (monthly top-up) or $1,140 (replace next midnight). In 2026 alone the margins are thin. Two routed seats beat 12 scheduled copied seats at any seat price, earning more with one seat fewer. Copying with replacements beats them only while a seat costs less than about $350 (monthly top-up) or $500 (next midnight).
 
 ## Not modelled
 
